@@ -1,0 +1,371 @@
+# Python Fundamentals Question Bank
+# Domain: Python Fundamentals
+# Status: APPROVED
+# Author: LLM-generated draft (2026-03-17), review by: cteplovs, reviewed on: 2026-03-17
+
+# Sub-skills covered:
+#   language_basics   — types, variables, control flow, functions (D1)
+#   data_structures   — lists, dicts, sets, tuples, comprehensions (D1/D2)
+#   oop               — classes, inheritance, dunder methods (D2)
+#   pythonic_patterns — context managers, decorators, generators,
+#                       error handling, scope (D2/D3)
+
+# ─────────────────────────────────────────────────────────────
+# SELF-REPORT QUESTIONS
+# ─────────────────────────────────────────────────────────────
+
+self_report:
+
+  - id: py-sr-confidence-basics
+    sub_skill: language_basics
+    dimension: self_confidence
+    scale: likert_5
+    question: "How confident are you writing Python functions, using built-in types, and controlling flow with loops and conditionals?"
+    anchors:
+      low: "Not confident — I'm still learning basic Python syntax"
+      high: "Very confident — Python basics are automatic for me"
+
+  - id: py-sr-experience-basics
+    sub_skill: language_basics
+    dimension: self_experience
+    scale: experience_4
+    question: "How much have you used Python in real projects?"
+    options:
+      A: "Never — I haven't written Python professionally"
+      B: "A little — I've written small scripts but not production code"
+      C: "Regularly — Python is part of my daily work"
+      D: "Extensively — Python is my primary language and I'm comfortable with its idioms"
+
+  - id: py-sr-confidence-ds
+    sub_skill: data_structures
+    dimension: self_confidence
+    scale: likert_5
+    question: "How confident are you choosing and using Python's built-in data structures — lists, dicts, sets, tuples?"
+    anchors:
+      low: "Not confident — I mostly use lists for everything"
+      high: "Very confident — I choose the right structure for the problem and use comprehensions fluently"
+
+  - id: py-sr-experience-ds
+    sub_skill: data_structures
+    dimension: self_experience
+    scale: experience_4
+    question: "How often do you deliberately choose between Python data structures (list vs. set vs. dict) based on the problem's needs?"
+    options:
+      A: "Never — I use lists for most things"
+      B: "Occasionally — I know dicts and sets exist but don't always think about which to use"
+      C: "Regularly — I choose data structures intentionally and use comprehensions"
+      D: "Always — data structure choice is automatic and I think about performance implications"
+
+  - id: py-sr-confidence-oop
+    sub_skill: oop
+    dimension: self_confidence
+    scale: likert_5
+    question: "How confident are you writing Python classes, using inheritance, and understanding dunder methods like __init__ and __repr__?"
+    anchors:
+      low: "Not confident — I use classes but don't fully understand how they work"
+      high: "Very confident — I design class hierarchies and use dunder methods appropriately"
+
+  - id: py-sr-experience-oop
+    sub_skill: oop
+    dimension: self_experience
+    scale: experience_4
+    question: "How much experience do you have writing and designing Python classes in real projects?"
+    options:
+      A: "None — I write procedural Python and haven't used classes much"
+      B: "A little — I've written basic classes but not complex hierarchies"
+      C: "Moderate — I write classes regularly including inheritance and special methods"
+      D: "Extensive — I design class hierarchies, use mixins, and understand Python's data model"
+
+  - id: py-sr-confidence-patterns
+    sub_skill: pythonic_patterns
+    dimension: self_confidence
+    scale: likert_5
+    question: "How confident are you with Pythonic patterns — context managers, decorators, generators, and proper exception handling?"
+    anchors:
+      low: "Not confident — I know these exist but rarely use them"
+      high: "Very confident — I write and read these patterns fluently"
+
+  - id: py-sr-experience-patterns
+    sub_skill: pythonic_patterns
+    dimension: self_experience
+    scale: experience_4
+    question: "Have you written decorators, context managers, or generators in real production code?"
+    options:
+      A: "No — I use them from libraries but haven't written my own"
+      B: "A little — I've written one or two following examples"
+      C: "Moderately — I write these patterns when they're the right tool"
+      D: "Extensively — these are standard tools in my Python work"
+
+
+# ─────────────────────────────────────────────────────────────
+# KNOWLEDGE & APPLICATION QUESTIONS
+# ─────────────────────────────────────────────────────────────
+
+questions:
+
+  # ── LANGUAGE BASICS ────────────────────────────────────────
+
+  - id: py-k-basics-d1-01
+    sub_skill: language_basics
+    difficulty: D1
+    dimension: knowledge
+    question: "What is the difference between `is` and `==` in Python?"
+    options:
+      A: "They are interchangeable — both check if two values are equal"
+      B: "`==` checks value equality; `is` checks identity (whether two variables point to the same object in memory)"
+      C: "`is` checks value equality; `==` checks type compatibility"
+      D: "`is` is used for strings; `==` is used for numbers"
+    correct: B
+    explanation: |
+      `==` calls `__eq__` and compares values — two different list objects with the same contents are `==`. `is` checks whether two variables point to the exact same object in memory — `a is b` is only True if they are literally the same object. Using `is` to compare values (e.g. `x is 5`) works accidentally for small integers due to Python's interning but is unreliable and wrong.
+      A) They behave the same for interned small integers, which masks the difference.
+      C) This is backwards.
+      D) Neither has a type restriction.
+    targets_misconception: true
+    misconception: "Using `is` to compare values (e.g. `if x is None` is correct, but `if x is 'hello'` is not reliable)."
+
+  - id: py-k-basics-d1-02
+    sub_skill: language_basics
+    difficulty: D1
+    dimension: knowledge
+    question: "What will this code print?\n\n```python\ndef greet(name, greeting='Hello'):\n    print(f'{greeting}, {name}!')\n\ngreet('Alice')\ngreet('Bob', 'Hi')\n```"
+    options:
+      A: "Hello, Alice!\nHello, Bob!"
+      B: "Hello, Alice!\nHi, Bob!"
+      C: "An error — you must always provide all arguments"
+      D: "Alice, Hello!\nBob, Hi!"
+    correct: B
+    explanation: |
+      `greeting` has a default value of 'Hello'. When `greet('Alice')` is called without a second argument, `greeting` uses its default. When `greet('Bob', 'Hi')` is called, the positional argument 'Hi' overrides the default.
+      A) The second call provides 'Hi' as `greeting`, overriding the default.
+      C) Default arguments make parameters optional.
+      D) The f-string format is `{greeting}, {name}` — greeting prints first.
+    targets_misconception: false
+
+  - id: py-k-basics-d1-03
+    sub_skill: language_basics
+    difficulty: D1
+    dimension: knowledge
+    question: "Which of the following are mutable in Python?"
+    options:
+      A: "int, str, tuple"
+      B: "list, dict, set"
+      C: "str, list, dict"
+      D: "tuple, frozenset, int"
+    correct: B
+    explanation: |
+      Mutable objects can be changed after creation. Lists, dicts, and sets are all mutable — you can add, remove, or change their contents in place. Immutable types (int, str, tuple, frozenset) cannot be changed — operations on them create new objects rather than modifying the original.
+      A) All three are immutable.
+      C) str is immutable — `s = 'hello'; s[0] = 'H'` raises a TypeError.
+      D) All three are immutable.
+    targets_misconception: true
+    misconception: "Treating strings as mutable — trying to modify individual characters in place rather than building a new string."
+
+  # ── DATA STRUCTURES ────────────────────────────────────────
+
+  - id: py-k-ds-d2-01
+    sub_skill: data_structures
+    difficulty: D2
+    dimension: knowledge
+    question: "What is the classic bug with mutable default arguments in Python?\n\n```python\ndef add_item(item, lst=[]):\n    lst.append(item)\n    return lst\n```"
+    options:
+      A: "The function will raise a TypeError because lists can't be default arguments"
+      B: "The default list `[]` is created once when the function is defined, not on each call — all calls that use the default share the same list"
+      C: "The function works correctly — a new empty list is created for each call that doesn't pass `lst`"
+      D: "The function will always append to an empty list because Python resets mutable defaults"
+    correct: B
+    explanation: |
+      Default argument values are evaluated once at function definition time, not each time the function is called. The `[]` is created once and reused. After `add_item('a')` and `add_item('b')`, the default list contains ['a', 'b'] — the next call that omits `lst` starts with ['a', 'b'], not []. The fix: use `None` as default and create a new list inside the function body.
+      A) Lists are perfectly valid default arguments — the issue is subtle behavior, not an error.
+      C) This is the common incorrect assumption — Python does NOT reset mutable defaults.
+      D) Python does not reset mutable defaults between calls.
+    targets_misconception: true
+    misconception: "The mutable default argument trap — one of Python's most famous gotchas, causes hard-to-diagnose bugs when functions accumulate state across calls."
+
+  - id: py-k-ds-d2-02
+    sub_skill: data_structures
+    difficulty: D2
+    dimension: knowledge
+    question: "When should you use a set instead of a list in Python?"
+    options:
+      A: "When you need to preserve insertion order"
+      B: "When you need to store items in sorted order"
+      C: "When you need fast membership testing and don't need duplicates or order"
+      D: "When you need to store key-value pairs"
+    correct: C
+    explanation: |
+      Sets use a hash table internally, making `in` checks O(1) regardless of size. Lists require scanning every element — O(n). Sets also automatically deduplicate. Use a set when: you need to check membership frequently, duplicates are meaningless, and order doesn't matter.
+      A) Use a list (Python 3.7+ dicts also preserve insertion order).
+      B) Use a sorted list or `sorted()`.
+      D) Use a dict for key-value pairs.
+    targets_misconception: false
+
+  - id: py-k-ds-d2-03
+    sub_skill: data_structures
+    difficulty: D2
+    dimension: knowledge
+    question: "What is the difference between a list comprehension and a generator expression in Python?"
+    options:
+      A: "They are identical — generator expressions are just newer syntax"
+      B: "A list comprehension builds the entire list in memory immediately; a generator expression produces items one at a time on demand, using much less memory"
+      C: "List comprehensions are faster; generator expressions are more readable"
+      D: "Generator expressions can only be used with `for` loops; list comprehensions can be used anywhere"
+    correct: B
+    explanation: |
+      `[x*2 for x in range(1_000_000)]` creates a list with one million integers in memory immediately. `(x*2 for x in range(1_000_000))` creates a generator that yields each value only when requested. For large datasets or when you only need to iterate once, generators are significantly more memory-efficient.
+      A) They have the same syntax except `[]` vs `()` but very different memory behavior.
+      C) List comprehensions may be faster if you need random access; generators win on memory. "More readable" is subjective.
+      D) Generator expressions can be passed to any function that accepts an iterable.
+    targets_misconception: true
+    misconception: "Building large lists with list comprehensions when a generator would use a fraction of the memory."
+
+  - id: py-a-ds-d2-01
+    sub_skill: data_structures
+    difficulty: D2
+    dimension: application
+    question: |
+      You have a list of 50,000 user IDs that are allowed to access a resource.
+      You need to check whether a given user ID is in the allowed list.
+      This check happens thousands of times per second.
+      Which data structure gives the best performance?
+    options:
+      A: "A list — lists are Python's default and work for most cases"
+      B: "A tuple — tuples are immutable and therefore faster to search"
+      C: "A set — O(1) membership testing regardless of size"
+      D: "A sorted list with binary search — O(log n) is fast enough"
+    correct: C
+    explanation: |
+      Checking `user_id in allowed_set` on a set is O(1) — it hashes the value and checks one location. Checking `user_id in allowed_list` is O(n) — Python scans up to all 50,000 items. At thousands of checks per second, this difference is enormous: the list check could take 50,000x longer than the set check in the worst case.
+      A) Lists are fine for small data or infrequent checks — not for 50,000 items checked thousands of times per second.
+      B) Tuples have the same O(n) search behavior as lists.
+      D) Binary search is O(log n) — better than O(n) but still slower than O(1) and requires keeping the list sorted.
+    targets_misconception: true
+    misconception: "Using a list for frequent membership testing when a set gives O(1) vs O(n) lookup."
+
+  # ── OOP ────────────────────────────────────────────────────
+
+  - id: py-k-oop-d2-01
+    sub_skill: oop
+    difficulty: D2
+    dimension: knowledge
+    question: "What does `__repr__` do, and why should you implement it on your classes?"
+    options:
+      A: "It defines how the class is compared to other objects with `==`"
+      B: "It returns a string representation of the object, used in debugging, logging, and the Python REPL"
+      C: "It runs automatically when the object is deleted from memory"
+      D: "It defines what happens when the object is used in a boolean context"
+    correct: B
+    explanation: |
+      `__repr__` returns a developer-facing string representation — ideally one that could recreate the object. Without it, Python prints something like `<MyClass object at 0x10f3a2b40>` which is useless for debugging. `__str__` is the user-facing representation; `__repr__` is the developer-facing one. When in doubt, implement `__repr__`.
+      A) That's `__eq__`.
+      C) That's `__del__` (rarely used and often misunderstood).
+      D) That's `__bool__`.
+    targets_misconception: false
+
+  - id: py-k-oop-d2-02
+    sub_skill: oop
+    difficulty: D2
+    dimension: knowledge
+    question: "What is the difference between a class variable and an instance variable in Python?"
+    options:
+      A: "They are identical — Python doesn't distinguish between them"
+      B: "Class variables are shared across all instances; instance variables are unique to each instance"
+      C: "Class variables are faster to access; instance variables are more flexible"
+      D: "Instance variables are defined in `__init__`; class variables cannot be defined in `__init__`"
+    correct: B
+    explanation: |
+      A class variable (defined in the class body, outside any method) is shared by all instances. Mutating a mutable class variable (like a list) affects every instance. An instance variable (defined with `self.x = ...` in `__init__`) is unique to each instance. Using a mutable class variable when you intended instance variables is a variant of the mutable default argument bug.
+      A) The distinction matters significantly — confusing them causes shared-state bugs.
+      C) Access speed is not the meaningful distinction.
+      D) Instance variables can technically be set anywhere via `self.x = ...`, not just `__init__` — though `__init__` is conventional.
+    targets_misconception: true
+    misconception: "Using a mutable class variable (e.g. a list) when intending per-instance state — all instances mutate the same object."
+
+  # ── PYTHONIC PATTERNS ──────────────────────────────────────
+
+  - id: py-k-patterns-d2-01
+    sub_skill: pythonic_patterns
+    difficulty: D2
+    dimension: knowledge
+    question: "What is the purpose of a context manager (`with` statement) in Python?"
+    options:
+      A: "To catch exceptions without a try/except block"
+      B: "To guarantee that setup and teardown code runs correctly even if an exception occurs"
+      C: "To define the scope in which a variable is accessible"
+      D: "To run code asynchronously in a background thread"
+    correct: B
+    explanation: |
+      Context managers ensure cleanup code runs reliably. `with open('file.txt') as f:` guarantees the file is closed when the block exits — whether normally or due to an exception. Without it, an exception before `f.close()` would leave the file handle open. The protocol uses `__enter__` and `__exit__` dunder methods.
+      A) Context managers don't catch exceptions by default — though `__exit__` can suppress them.
+      C) Python's scoping (LEGB) is not related to `with` blocks — variables defined inside a `with` block are accessible outside it.
+      D) Context managers are synchronous; `async with` exists for async code but is a different topic.
+    targets_misconception: false
+
+  - id: py-k-patterns-d2-02
+    sub_skill: pythonic_patterns
+    difficulty: D2
+    dimension: knowledge
+    question: "What is wrong with this exception handling?\n\n```python\ntry:\n    result = call_external_api()\nexcept Exception:\n    pass\n```"
+    options:
+      A: "Nothing — catching all exceptions is a defensive best practice"
+      B: "It silently swallows all errors including network failures, timeouts, and bugs — the caller has no idea something went wrong"
+      C: "You should use `except BaseException` instead of `except Exception` to catch everything"
+      D: "The `pass` keyword is not valid inside an `except` block"
+    correct: B
+    explanation: |
+      `except Exception: pass` is one of Python's most dangerous anti-patterns. It catches and silently ignores every exception — network errors, authentication failures, bugs in your own code, everything. The function appears to succeed while doing nothing. At minimum, log the exception. Better: catch specific exceptions (e.g. `requests.Timeout`, `ValueError`) and handle each appropriately. Re-raise anything you don't know how to handle.
+      A) Catching all exceptions and ignoring them is the opposite of defensive — it hides failures.
+      C) `BaseException` catches even `KeyboardInterrupt` and `SystemExit` — even more dangerous.
+      D) `pass` is valid syntax anywhere.
+    targets_misconception: true
+    misconception: "Using broad exception handlers with pass to 'prevent crashes' — actually hides failures and makes debugging nearly impossible."
+
+  - id: py-k-patterns-d3-01
+    sub_skill: pythonic_patterns
+    difficulty: D3
+    dimension: knowledge
+    question: "What does this decorator do?\n\n```python\nimport functools\n\ndef retry(max_attempts=3):\n    def decorator(func):\n        @functools.wraps(func)\n        def wrapper(*args, **kwargs):\n            for attempt in range(max_attempts):\n                try:\n                    return func(*args, **kwargs)\n                except Exception as e:\n                    if attempt == max_attempts - 1:\n                        raise\n            return wrapper\n        return decorator\n    return retry\n```"
+    options:
+      A: "It runs the decorated function 3 times regardless of success or failure"
+      B: "It retries the decorated function up to 3 times on exception, re-raising after the final attempt"
+      C: "It catches all exceptions from the decorated function and returns None"
+      D: "It runs the function in a background thread with a 3-second timeout"
+    correct: B
+    explanation: |
+      This is a parametrized decorator factory. `retry(max_attempts=3)` returns a decorator. The decorator wraps the function with retry logic: it tries the function up to 3 times, catching any exception. On the last attempt, it re-raises the exception rather than swallowing it. `@functools.wraps(func)` preserves the original function's name and docstring.
+      A) It only retries on failure — a successful first attempt returns immediately.
+      C) It re-raises on the final attempt — exceptions are not swallowed.
+      D) There is no threading here.
+    targets_misconception: false
+
+  - id: py-a-patterns-d3-01
+    sub_skill: pythonic_patterns
+    difficulty: D3
+    dimension: application
+    question: |
+      You're writing a function that reads from a database and returns a list
+      of records. The database has 10 million rows and the caller only ever
+      processes records one at a time. Which implementation is best?
+    options:
+      A: |
+         def get_records(db):
+             return [row for row in db.query("SELECT * FROM records")]
+      B: |
+         def get_records(db):
+             results = db.query("SELECT * FROM records")
+             return tuple(results)
+      C: |
+         def get_records(db):
+             for row in db.query("SELECT * FROM records"):
+                 yield row
+      D: |
+         def get_records(db):
+             return db.query("SELECT * FROM records").first(10_000_000)
+    correct: C
+    explanation: |
+      A generator function using `yield` processes one row at a time — memory usage is constant regardless of table size. Options A and B load all 10 million rows into memory at once, which is likely to cause an OOM error or severe performance degradation. Since the caller processes records one at a time, there's no benefit to materializing the full result set.
+      A) List comprehension with 10M rows: likely 1-10GB of RAM depending on row size.
+      B) Same problem as A — tuple still materializes all rows in memory.
+      D) `first(10_000_000)` returns all 10 million rows — it doesn't paginate.
+    targets_misconception: true
+    misconception: "Loading entire large datasets into memory with list comprehensions when a generator would use constant memory."

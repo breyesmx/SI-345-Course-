@@ -1,0 +1,142 @@
+domain: pandas_core
+status: APPROVED
+author: 'LLM-generated draft (2026-03-17), review by: cteplovs, reviewed on: 2026-03-17'
+sub_skills:
+- series_dataframe
+- loading_cleaning
+- groupby_aggregation
+- merging_joining
+self_report:
+- id: pd-sr-confidence-series
+  sub_skill: series_dataframe
+  dimension: self_confidence
+  scale: likert_5
+  question: How confident are you creating and manipulating pandas Series and DataFrames?
+  anchors:
+    low: Not confident — I'm still learning the basics
+    high: Very confident — I use indexing, slicing, and dtype management fluently
+- id: pd-sr-confidence-cleaning
+  sub_skill: loading_cleaning
+  dimension: self_confidence
+  scale: likert_5
+  question: How confident are you loading messy data and cleaning it with pandas?
+  anchors:
+    low: Not confident — I struggle with missing values and type issues
+    high: Very confident — I handle encoding issues, mixed types, and missing data
+      systematically
+- id: pd-sr-confidence-groupby
+  sub_skill: groupby_aggregation
+  dimension: self_confidence
+  scale: likert_5
+  question: How confident are you using groupby and aggregation to summarize data?
+  anchors:
+    low: Not confident — I find groupby confusing
+    high: Very confident — I use split-apply-combine fluently including custom aggregations
+- id: pd-sr-confidence-merge
+  sub_skill: merging_joining
+  dimension: self_confidence
+  scale: likert_5
+  question: How confident are you merging and joining DataFrames?
+  anchors:
+    low: Not confident — I'm not sure when to use merge vs join
+    high: Very confident — I choose the right join type and diagnose key mismatches
+questions:
+- id: pd-k-series-d1-01
+  sub_skill: series_dataframe
+  difficulty: D1
+  dimension: knowledge
+  question: What is the difference between `.loc[]` and `.iloc[]` in pandas?
+  options:
+    A: They are identical — both accept integer positions
+    B: '`.loc[]` uses label-based indexing; `.iloc[]` uses integer position-based
+      indexing'
+    C: '`.iloc[]` uses label-based indexing; `.loc[]` uses integer positions'
+    D: '`.loc[]` only works on rows; `.iloc[]` only works on columns'
+  correct: B
+  explanation: '`.loc[]` selects by label — the index value. `.iloc[]` selects by
+    integer position — row 0, 1, 2... They diverge when the index is not a default
+    RangeIndex.'
+  targets_misconception: true
+  misconception: Using `.iloc[0]` when you mean the row with label 0 — they agree
+    only when the index is a default RangeIndex.
+- id: pd-k-series-d1-02
+  sub_skill: series_dataframe
+  difficulty: D1
+  dimension: knowledge
+  question: What does `df.shape` return?
+  options:
+    A: The number of rows only
+    B: The number of columns only
+    C: A tuple of (rows, columns)
+    D: A dict mapping column names to dtypes
+  correct: C
+  explanation: '`df.shape` returns a tuple `(n_rows, n_cols)`. This is consistent
+    with NumPy array shape conventions since DataFrames are built on top of NumPy.'
+  targets_misconception: false
+- id: pd-k-cleaning-d2-01
+  sub_skill: loading_cleaning
+  difficulty: D2
+  dimension: knowledge
+  question: What is the difference between `df.dropna()` and `df.fillna()`?
+  options:
+    A: They are equivalent — both handle missing values
+    B: '`dropna()` removes rows (or columns) containing NaN; `fillna()` replaces NaN
+      with a specified value'
+    C: '`fillna()` removes rows containing NaN; `dropna()` replaces NaN'
+    D: '`dropna()` only works on numeric columns; `fillna()` works on all dtypes'
+  correct: B
+  explanation: '`dropna()` removes rows/columns with missing values, reducing dataset
+    size. `fillna()` imputes — replacing NaN with a constant, forward-fill, or back-fill.
+    Choice depends on whether the missing data is informative.'
+  targets_misconception: false
+- id: pd-k-groupby-d2-01
+  sub_skill: groupby_aggregation
+  difficulty: D2
+  dimension: knowledge
+  question: After `g = df.groupby('category')['value'].mean()`, what type is `g`?
+  options:
+    A: A DataFrame
+    B: A dict
+    C: A Series with 'category' as the index
+    D: A float
+  correct: C
+  explanation: A single-column groupby aggregation returns a Series. The group keys
+    become the index. To get a DataFrame, either group by multiple columns or call
+    `.reset_index()`.
+  targets_misconception: true
+  misconception: Expecting a DataFrame from a single-column groupby — leads to KeyError
+    when trying to access columns that don't exist.
+- id: pd-k-merge-d2-01
+  sub_skill: merging_joining
+  difficulty: D2
+  dimension: knowledge
+  question: What does a left join return that an inner join does not?
+  options:
+    A: Rows from the right table with no match in the left
+    B: All rows from the left table, with NaN where there is no match in the right
+    C: All rows from both tables regardless of matches
+    D: Only rows where both tables have matching keys
+  correct: B
+  explanation: A left join keeps every row from the left table. Where no matching
+    key exists in the right table, the right-side columns are NaN. An inner join discards
+    unmatched rows from both sides.
+  targets_misconception: true
+  misconception: Assuming a left join behaves like an inner join — losing rows silently
+    when keys don't match.
+- id: pd-a-groupby-d2-01
+  sub_skill: groupby_aggregation
+  difficulty: D2
+  dimension: application
+  question: You want the mean and standard deviation of 'score' grouped by 'cohort'.
+    Which call is correct?
+  options:
+    A: '`df.groupby(''cohort'')[''score''].mean(), df.groupby(''cohort'')[''score''].std()`'
+    B: '`df.groupby(''cohort'')[''score''].agg([''mean'', ''std''])`'
+    C: '`df.groupby(''cohort'').mean()[''score'']`'
+    D: '`df.pivot_table(index=''cohort'', values=''score'')`'
+  correct: B
+  explanation: '`.agg([''mean'', ''std''])` computes multiple aggregations in one
+    pass and returns a DataFrame with named columns. Option A works but requires two
+    separate groupby passes. Option C only gives the mean. Option D gives the mean
+    by default but is less explicit.'
+  targets_misconception: false

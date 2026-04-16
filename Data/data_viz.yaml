@@ -1,0 +1,116 @@
+domain: data_viz
+status: APPROVED
+author: 'LLM-generated draft (2026-03-17), review by: cteplovs, reviewed on: 2026-03-17'
+sub_skills:
+- matplotlib_basics
+- seaborn_statistical
+- design_principles
+self_report:
+- id: dv-sr-confidence-mpl
+  sub_skill: matplotlib_basics
+  dimension: self_confidence
+  scale: likert_5
+  question: How confident are you creating and customizing figures with matplotlib?
+  anchors:
+    low: Not confident — I can make basic plots but struggle with customization
+    high: Very confident — I work fluently with Figure, Axes, and the full pyplot
+      API
+- id: dv-sr-confidence-sns
+  sub_skill: seaborn_statistical
+  dimension: self_confidence
+  scale: likert_5
+  question: How confident are you choosing appropriate Seaborn plot types for statistical
+    visualization?
+  anchors:
+    low: Not confident — I use Seaborn but don't always choose the right plot type
+    high: Very confident — I match plot type to data structure and question fluently
+- id: dv-sr-confidence-design
+  sub_skill: design_principles
+  dimension: self_confidence
+  scale: likert_5
+  question: How confident are you applying data visualization design principles (color,
+    labeling, overplotting)?
+  anchors:
+    low: Not confident — I focus on getting the plot to appear rather than communicating
+      clearly
+    high: Very confident — I make deliberate design choices and can critique visualizations
+questions:
+- id: dv-k-mpl-d1-01
+  sub_skill: matplotlib_basics
+  difficulty: D1
+  dimension: knowledge
+  question: What is the difference between `plt.plot()` and using an `Axes` object
+    directly?
+  options:
+    A: They are identical — `plt.plot()` is just a shortcut to the current Axes
+    B: '`plt.plot()` creates a new figure every time; Axes methods do not'
+    C: '`plt.plot()` uses the stateful pyplot interface (implicit current Axes); Axes
+      methods are explicit object-oriented style'
+    D: Axes methods only work inside subplots; `plt.plot()` works anywhere
+  correct: C
+  explanation: The pyplot interface (`plt.plot()`) maintains an implicit 'current
+    figure/axes' state — convenient for quick plots, fragile for complex layouts.
+    The OO interface (`fig, ax = plt.subplots(); ax.plot()`) is explicit and recommended
+    for anything beyond a single plot.
+  targets_misconception: true
+  misconception: Mixing pyplot and OO interfaces in the same script — leads to plots
+    appearing on unexpected axes.
+- id: dv-k-sns-d2-01
+  sub_skill: seaborn_statistical
+  difficulty: D2
+  dimension: knowledge
+  question: When should you use `sns.boxplot()` vs `sns.violinplot()`?
+  options:
+    A: They are interchangeable — choose whichever looks better
+    B: Use boxplot when you want to show the full distribution shape; use violinplot
+      for just quartiles and outliers
+    C: Use boxplot to show quartiles and outliers concisely; use violinplot when the
+      distribution shape matters
+    D: Violinplots only work with small datasets; boxplots scale to any size
+  correct: C
+  explanation: Boxplots efficiently show the five-number summary and outliers — good
+    when you need concise comparison across many groups. Violinplots show the full
+    kernel density estimate — better when the distribution shape (bimodal, skewed)
+    is informative. Violinplots are more informative but take more space.
+  targets_misconception: false
+- id: dv-k-design-d2-01
+  sub_skill: design_principles
+  difficulty: D2
+  dimension: knowledge
+  question: Why is using rainbow/jet colormaps for continuous data considered poor
+    practice?
+  options:
+    A: They are visually unappealing
+    B: They are not perceptually uniform — equal data differences do not appear as
+      equal color differences, and they are not accessible to colorblind viewers
+    C: They only work in print, not on screen
+    D: They cause performance issues with large datasets
+  correct: B
+  explanation: Jet/rainbow colormaps have uneven perceptual spacing — the yellow-green
+    region looks dramatically different for small data changes, while other regions
+    look similar across large changes. This distorts interpretation. They also fail
+    for the ~8% of people with red-green color blindness. Use perceptually uniform
+    colormaps like viridis, plasma, or cividis instead.
+  targets_misconception: true
+  misconception: Defaulting to jet/rainbow colormaps because they look colorful —
+    they systematically mislead viewers about data magnitude.
+- id: dv-a-design-d2-01
+  sub_skill: design_principles
+  difficulty: D2
+  dimension: application
+  question: You have a scatter plot with 50,000 points and it looks like a solid blob.
+    What is the best fix?
+  options:
+    A: Switch to a line plot
+    B: Reduce marker size and add transparency (`alpha`), or use a 2D density plot
+      (hexbin or KDE)
+    C: Use a larger figure size
+    D: Plot every 10th point to reduce density
+  correct: B
+  explanation: Overplotting (points obscuring each other) is solved by showing density
+    rather than individual points. Transparency (`alpha=0.1`) lets you see where points
+    concentrate. `hexbin` or `sns.kdeplot` explicitly show the 2D density. Subsampling
+    (D) discards data and can hide structure. Larger figures (C) don't help with overlap.
+  targets_misconception: true
+  misconception: Making the figure larger to fix overplotting — the density of points
+    scales with the data, not the figure size.

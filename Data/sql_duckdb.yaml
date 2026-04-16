@@ -1,0 +1,143 @@
+domain: sql_duckdb
+status: APPROVED
+author: 'LLM-generated draft (2026-03-17), review by: cteplovs, reviewed on: 2026-03-17'
+sub_skills:
+- select_filter_sort
+- aggregation_groupby
+- joins_multi_table
+- window_functions
+self_report:
+- id: sq-sr-confidence-select
+  sub_skill: select_filter_sort
+  dimension: self_confidence
+  scale: likert_5
+  question: How confident are you writing SELECT, WHERE, ORDER BY, and LIMIT queries
+    in SQL?
+  anchors:
+    low: Not confident — I can write basic SELECTs but struggle with complex filters
+    high: Very confident — I write and debug SELECT queries fluently
+- id: sq-sr-confidence-agg
+  sub_skill: aggregation_groupby
+  dimension: self_confidence
+  scale: likert_5
+  question: How confident are you with GROUP BY, HAVING, and aggregate functions?
+  anchors:
+    low: Not confident — I confuse WHERE and HAVING
+    high: Very confident — I use GROUP BY with multiple columns and HAVING fluently
+- id: sq-sr-confidence-joins
+  sub_skill: joins_multi_table
+  dimension: self_confidence
+  scale: likert_5
+  question: How confident are you writing JOIN queries across multiple tables?
+  anchors:
+    low: Not confident — I understand inner join but struggle with left/right/full
+    high: Very confident — I choose the right join type and handle NULLs from outer
+      joins
+- id: sq-sr-confidence-window
+  sub_skill: window_functions
+  dimension: self_confidence
+  scale: likert_5
+  question: How confident are you using window functions (ROW_NUMBER, RANK, LAG, running
+    totals)?
+  anchors:
+    low: Not confident — window functions are still confusing to me
+    high: Very confident — I write OVER (PARTITION BY ... ORDER BY ...) fluently
+questions:
+- id: sq-k-select-d1-01
+  sub_skill: select_filter_sort
+  difficulty: D1
+  dimension: knowledge
+  question: What is the difference between WHERE and HAVING in SQL?
+  options:
+    A: They are interchangeable — use whichever reads better
+    B: WHERE filters rows before grouping; HAVING filters groups after aggregation
+    C: HAVING filters rows before grouping; WHERE filters after aggregation
+    D: WHERE works on any column; HAVING only works on the primary key
+  correct: B
+  explanation: WHERE is applied to individual rows before GROUP BY executes. HAVING
+    is applied to the groups produced by GROUP BY — it can reference aggregate expressions
+    like `HAVING COUNT(*) > 10`. You cannot use aggregate functions in a WHERE clause.
+  targets_misconception: true
+  misconception: Writing `WHERE COUNT(*) > 10` — aggregate functions are not allowed
+    in WHERE clauses, causing a syntax error.
+- id: sq-k-agg-d2-01
+  sub_skill: aggregation_groupby
+  difficulty: D2
+  dimension: knowledge
+  question: What does `COUNT(*)` count vs `COUNT(column_name)`?
+  options:
+    A: They are identical
+    B: '`COUNT(*)` counts all rows including NULLs; `COUNT(column_name)` counts only
+      non-NULL values in that column'
+    C: '`COUNT(column_name)` counts all rows; `COUNT(*)` skips NULL rows'
+    D: '`COUNT(*)` is slower and should be avoided'
+  correct: B
+  explanation: '`COUNT(*)` counts every row in the group, regardless of NULLs. `COUNT(col)`
+    counts only rows where `col` is not NULL. The difference matters when a column
+    has missing values — use `COUNT(*)` for total rows, `COUNT(col)` to count non-missing
+    values in a specific field.'
+  targets_misconception: true
+  misconception: Using `COUNT(col)` expecting total row count — gets a lower number
+    if the column has NULLs, causing silent undercounting.
+- id: sq-k-joins-d2-01
+  sub_skill: joins_multi_table
+  difficulty: D2
+  dimension: knowledge
+  question: You join table A (100 rows) to table B (50 rows) on a key. The result
+    has 120 rows. What likely happened?
+  options:
+    A: Nothing unusual — join results can exceed both input sizes
+    B: Some keys in A matched multiple rows in B — a many-to-many or one-to-many join
+      produced duplicates
+    C: The join included NULL keys, which SQL treats as matching
+    D: You should have used UNION instead of JOIN
+  correct: B
+  explanation: When a key in A matches multiple rows in B, each match produces a separate
+    output row — a Cartesian product for that key. If B is not unique on the join
+    key, the result can exceed max(|A|, |B|). NULL keys never match in SQL joins (NULL
+    != NULL), so C is wrong.
+  targets_misconception: true
+  misconception: Expecting join output to have at most max(|A|, |B|) rows — one-to-many
+    relationships silently fan out and multiply rows.
+- id: sq-k-window-d3-01
+  sub_skill: window_functions
+  difficulty: D3
+  dimension: knowledge
+  question: What does `RANK()` return differently from `ROW_NUMBER()` when there are
+    ties?
+  options:
+    A: They always return the same values
+    B: '`RANK()` assigns the same rank to tied rows and skips subsequent ranks; `ROW_NUMBER()`
+      assigns unique sequential numbers regardless of ties'
+    C: '`ROW_NUMBER()` assigns the same number to tied rows; `RANK()` always gives
+      unique numbers'
+    D: '`RANK()` requires an ORDER BY; `ROW_NUMBER()` does not'
+  correct: B
+  explanation: 'With scores [100, 95, 95, 90]: `ROW_NUMBER()` gives 1,2,3,4; `RANK()`
+    gives 1,2,2,4 (skips 3); `DENSE_RANK()` gives 1,2,2,3. The choice matters when
+    you want ''top N distinct values'' vs ''Nth row''.'
+  targets_misconception: true
+  misconception: Using RANK() when expecting consecutive integers — the gap after
+    ties surprises people filtering for `rank <= 3`.
+- id: sq-a-window-d3-01
+  sub_skill: window_functions
+  difficulty: D3
+  dimension: application
+  question: You want each student's score alongside the average score for their cohort,
+    without collapsing rows. Which approach is correct?
+  options:
+    A: '`SELECT student_id, score, AVG(score) FROM responses GROUP BY cohort`'
+    B: '`SELECT student_id, score, AVG(score) OVER (PARTITION BY cohort) AS cohort_avg
+      FROM responses`'
+    C: '`SELECT student_id, score, (SELECT AVG(score) FROM responses) AS cohort_avg
+      FROM responses`'
+    D: '`SELECT student_id, score FROM responses JOIN (SELECT cohort, AVG(score) FROM
+      responses) avg ON TRUE`'
+  correct: B
+  explanation: Window functions compute aggregates across a partition without collapsing
+    rows. `AVG(score) OVER (PARTITION BY cohort)` adds a cohort-level average to every
+    row while keeping individual rows intact. Option A collapses to one row per cohort.
+    Option C gives the global average, not cohort average.
+  targets_misconception: true
+  misconception: Using GROUP BY when you need per-row context — GROUP BY collapses
+    rows, window functions do not.

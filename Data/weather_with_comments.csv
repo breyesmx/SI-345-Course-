@@ -1,0 +1,15 @@
+# Weather Data for Ann Arbor, MI
+# Source: National Weather Service
+# Data collected: January 2026
+# Temperature in Fahrenheit, Precipitation in inches
+date,temperature,humidity,precipitation,wind_speed
+2026-01-01,32,65,0.1,12
+2026-01-02,28,70,0.3,15
+2026-01-03,25,75,0.5,18
+2026-01-04,30,68,0.0,10
+2026-01-05,35,60,0.0,8
+2026-01-06,38,55,0.0,7
+2026-01-07,40,50,0.0,5
+2026-01-08,42,48,0.0,6
+2026-01-09,38,52,0.2,11
+2026-01-10,35,58,0.4,14

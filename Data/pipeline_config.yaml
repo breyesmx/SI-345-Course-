@@ -1,0 +1,39 @@
+pipeline:
+  name: chicago_311_nightly
+  description: Nightly ingestion and aggregation of Chicago 311 service requests
+  schedule: 0 2 * * *
+sources:
+- name: city_portal_csv
+  type: csv
+  url: https://data.cityofchicago.org/resource/v6vf-nfxy.csv
+  params:
+    $limit: 100000
+    $offset: 0
+- name: ward_budget_excel
+  type: excel
+  path: data/chicago_ward_budget.xlsx
+  sheet: latest
+column_mappings:
+  SR_NUMBER: service_request_id
+  SR_TYPE: request_type
+  CREATED_DATE: created_at
+  CLOSED_DATE: closed_at
+  WARD: ward
+  COMMUNITY_AREA: community_area
+  LATITUDE: lat
+  LONGITUDE: lon
+output:
+  format: parquet
+  path: data/processed/chicago_311_{date}.parquet
+  compression: snappy
+  partition_by:
+  - year
+  - ward
+quality_checks:
+  drop_missing_location: true
+  min_rows: 1000
+  required_columns:
+  - service_request_id
+  - request_type
+  - created_at
+  - ward

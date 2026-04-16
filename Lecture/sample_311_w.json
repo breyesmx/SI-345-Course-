@@ -1,0 +1,137 @@
+[
+  {
+    "SR_NUMBER": "SR2023-10000000",
+    "SR_TYPE": "Water Main Break",
+    "SR_SHORT_CODE": "PTHL",
+    "OWNER_DEPARTMENT": "CDOT",
+    "STATUS": "Open",
+    "CREATED_DATE": "2023-09-08T07:08:00",
+    "CLOSED_DATE": "",
+    "STATUS_CHANGE_DATE": "",
+    "STREET_ADDRESS": "1524 N Western Ave",
+    "CITY": "Chicago",
+    "STATE": "IL",
+    "ZIP_CODE": "60640",
+    "WARD": "47",
+    "COMMUNITY_AREA": "77",
+    "COMMUNITY_AREA_NAME": "Edgewater",
+    "LEGACY_RECORD": "false",
+    "location": {
+      "latitude": 41.966453,
+      "longitude": -87.649338,
+      "human_address": {
+        "address": "1524 N Western Ave",
+        "city": "Chicago",
+        "zip": "60640"
+      }
+    }
+  },
+  {
+    "SR_NUMBER": "SR2024-10000001",
+    "SR_TYPE": "Water Main Break",
+    "SR_SHORT_CODE": "PTHL",
+    "OWNER_DEPARTMENT": "CDOT",
+    "STATUS": "Completed",
+    "CREATED_DATE": "2024-06-01T19:01:00",
+    "CLOSED_DATE": "2024-06-24T19:01:00",
+    "STATUS_CHANGE_DATE": "2024-06-24T19:01:00",
+    "STREET_ADDRESS": "6973 N Clark St",
+    "CITY": "Chicago",
+    "STATE": "IL",
+    "ZIP_CODE": "60644",
+    "WARD": "35",
+    "COMMUNITY_AREA": "1",
+    "COMMUNITY_AREA_NAME": "Rogers Park",
+    "LEGACY_RECORD": "false",
+    "location": {
+      "latitude": 41.979192,
+      "longitude": -87.675254,
+      "human_address": {
+        "address": "6973 N Clark St",
+        "city": "Chicago",
+        "zip": "60644"
+      }
+    }
+  },
+  {
+    "SR_NUMBER": "SR2023-10000002",
+    "SR_TYPE": "Tree Debris",
+    "SR_SHORT_CODE": "PTHL",
+    "OWNER_DEPARTMENT": "CDOT",
+    "STATUS": "In Progress",
+    "CREATED_DATE": "2023-06-13T22:27:00",
+    "CLOSED_DATE": "",
+    "STATUS_CHANGE_DATE": "",
+    "STREET_ADDRESS": "3627 S Halsted St",
+    "CITY": "Chicago",
+    "STATE": "IL",
+    "ZIP_CODE": "60607",
+    "WARD": "21",
+    "COMMUNITY_AREA": "71",
+    "COMMUNITY_AREA_NAME": "Auburn Gresham",
+    "LEGACY_RECORD": "false",
+    "location": {
+      "latitude": 41.736128,
+      "longitude": -87.634228,
+      "human_address": {
+        "address": "3627 S Halsted St",
+        "city": "Chicago",
+        "zip": "60607"
+      }
+    }
+  },
+  {
+    "SR_NUMBER": "SR2023-10000003",
+    "SR_TYPE": "Graffiti Removal",
+    "SR_SHORT_CODE": "PTHL",
+    "OWNER_DEPARTMENT": "CDOT",
+    "STATUS": "Closed - Incomplete",
+    "CREATED_DATE": "2023-12-19T19:16:00",
+    "CLOSED_DATE": "2024-01-06T19:16:00",
+    "STATUS_CHANGE_DATE": "2024-01-06T19:16:00",
+    "STREET_ADDRESS": "6301 W Madison St",
+    "CITY": "Chicago",
+    "STATE": "IL",
+    "ZIP_CODE": "60651",
+    "WARD": "2",
+    "COMMUNITY_AREA": "2",
+    "COMMUNITY_AREA_NAME": "West Ridge",
+    "LEGACY_RECORD": "false",
+    "location": {
+      "latitude": 41.991197,
+      "longitude": -87.700641,
+      "human_address": {
+        "address": "6301 W Madison St",
+        "city": "Chicago",
+        "zip": "60651"
+      }
+    }
+  },
+  {
+    "SR_NUMBER": "SR2024-10000004",
+    "SR_TYPE": "Pothole in Street",
+    "SR_SHORT_CODE": "PTHL",
+    "OWNER_DEPARTMENT": "CDOT",
+    "STATUS": "Open",
+    "CREATED_DATE": "2024-01-06T18:12:00",
+    "CLOSED_DATE": "",
+    "STATUS_CHANGE_DATE": "",
+    "STREET_ADDRESS": "3833 W Chicago Ave",
+    "CITY": "Chicago",
+    "STATE": "IL",
+    "ZIP_CODE": "60607",
+    "WARD": "45",
+    "COMMUNITY_AREA": "8",
+    "COMMUNITY_AREA_NAME": "Near North Side",
+    "LEGACY_RECORD": "false",
+    "location": {
+      "latitude": 41.915176,
+      "longitude": -87.629259,
+      "human_address": {
+        "address": "3833 W Chicago Ave",
+        "city": "Chicago",
+        "zip": "60607"
+      }
+    }
+  }
+]

@@ -1,0 +1,98 @@
+[
+  {
+    "title": "The Shawshank Redemption",
+    "year": 1994,
+    "director": "Frank Darabont",
+    "rating": 9.3,
+    "runtime": 142,
+    "genres": ["Drama"],
+    "cast": [
+      {"name": "Tim Robbins", "role": "Andy Dufresne"},
+      {"name": "Morgan Freeman", "role": "Ellis Boyd 'Red' Redding"}
+    ],
+    "box_office": {
+      "budget": 25000000,
+      "gross": 28341469
+    }
+  },
+  {
+    "title": "The Godfather",
+    "year": 1972,
+    "director": "Francis Ford Coppola",
+    "rating": 9.2,
+    "runtime": 175,
+    "genres": ["Crime", "Drama"],
+    "cast": [
+      {"name": "Marlon Brando", "role": "Don Vito Corleone"},
+      {"name": "Al Pacino", "role": "Michael Corleone"}
+    ],
+    "box_office": {
+      "budget": 6000000,
+      "gross": 246120974
+    }
+  },
+  {
+    "title": "The Dark Knight",
+    "year": 2008,
+    "director": "Christopher Nolan",
+    "rating": 9.0,
+    "runtime": 152,
+    "genres": ["Action", "Crime", "Drama"],
+    "cast": [
+      {"name": "Christian Bale", "role": "Bruce Wayne"},
+      {"name": "Heath Ledger", "role": "Joker"}
+    ],
+    "box_office": {
+      "budget": 185000000,
+      "gross": 1004558444
+    }
+  },
+  {
+    "title": "Pulp Fiction",
+    "year": 1994,
+    "director": "Quentin Tarantino",
+    "rating": 8.9,
+    "runtime": 154,
+    "genres": ["Crime", "Drama"],
+    "cast": [
+      {"name": "John Travolta", "role": "Vincent Vega"},
+      {"name": "Samuel L. Jackson", "role": "Jules Winnfield"}
+    ],
+    "box_office": {
+      "budget": 8000000,
+      "gross": 213928762
+    }
+  },
+  {
+    "title": "Inception",
+    "year": 2010,
+    "director": "Christopher Nolan",
+    "rating": 8.8,
+    "runtime": 148,
+    "genres": ["Action", "Sci-Fi", "Thriller"],
+    "cast": [
+      {"name": "Leonardo DiCaprio", "role": "Dom Cobb"},
+      {"name": "Joseph Gordon-Levitt", "role": "Arthur"}
+    ],
+    "box_office": {
+      "budget": 160000000,
+      "gross": 836848102
+    }
+  },
+  {
+    "title": "The Matrix",
+    "year": 1999,
+    "director": "Lana Wachowski",
+    "rating": 8.7,
+    "runtime": 136,
+    "genres": ["Action", "Sci-Fi"],
+    "cast": [
+      {"name": "Keanu Reeves", "role": "Neo"},
+      {"name": "Laurence Fishburne", "role": "Morpheus"}
+    ],
+    "box_office": {
+      "budget": 63000000,
+      "gross": 465343787
+    }
+  }
+]

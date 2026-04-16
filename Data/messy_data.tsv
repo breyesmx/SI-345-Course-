@@ -1,0 +1,13 @@
+# Student Grade Data
+# University of Michigan, SI 345
+student_id	name	assignment1	assignment2	final_grade
+001	Alice Johnson	95	88	91.5
+002	Bob Smith	87	92	89.5
+# Note: Student 003 withdrew from course
+004	Carol Williams	78	85	81.5
+005	David Brown	92	90	91.0
+006	Eve Davis	88	94	91.0
+007	Frank Miller	85	89	87.0
+008	Grace Lee	91	87	89.0
+009	Henry Wilson	82	86	84.0
+010	Iris Martinez	94	96	95.0

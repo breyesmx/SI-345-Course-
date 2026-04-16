@@ -1,0 +1,74 @@
+[
+  {
+    "title": "Python for Data Analysis",
+    "author": "Wes McKinney",
+    "year": 2022,
+    "isbn": "978-1491957660",
+    "pages": 550,
+    "publisher": "O'Reilly Media",
+    "price": 54.99
+  },
+  {
+    "title": "Data Science from Scratch",
+    "author": "Joel Grus",
+    "year": 2019,
+    "isbn": "978-1492041139",
+    "pages": 406,
+    "publisher": "O'Reilly Media",
+    "price": 49.99
+  },
+  {
+    "title": "Hands-On Machine Learning",
+    "author": "Aurélien Géron",
+    "year": 2022,
+    "isbn": "978-1098125974",
+    "pages": 861,
+    "publisher": "O'Reilly Media",
+    "price": 64.99
+  },
+  {
+    "title": "Introduction to Statistical Learning",
+    "author": "Gareth James",
+    "year": 2021,
+    "isbn": "978-1071614174",
+    "pages": 607,
+    "publisher": "Springer",
+    "price": 89.99
+  },
+  {
+    "title": "The Data Warehouse Toolkit",
+    "author": "Ralph Kimball",
+    "year": 2013,
+    "isbn": "978-1118530801",
+    "pages": 600,
+    "publisher": "Wiley",
+    "price": 55.00
+  },
+  {
+    "title": "Storytelling with Data",
+    "author": "Cole Nussbaumer Knaflic",
+    "year": 2015,
+    "isbn": "978-1119002253",
+    "pages": 288,
+    "publisher": "Wiley",
+    "price": 34.99
+  },
+  {
+    "title": "R for Data Science",
+    "author": "Hadley Wickham",
+    "year": 2023,
+    "isbn": "978-1492097402",
+    "pages": 548,
+    "publisher": "O'Reilly Media",
+    "price": 59.99
+  },
+  {
+    "title": "The Art of Statistics",
+    "author": "David Spiegelhalter",
+    "year": 2019,
+    "isbn": "978-1541618510",
+    "pages": 448,
+    "publisher": "Basic Books",
+    "price": 32.00
+  }
+]

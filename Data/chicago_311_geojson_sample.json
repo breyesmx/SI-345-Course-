@@ -1,0 +1,272 @@
+[
+  {
+    "sr_number": "SR2023-10000000",
+    "sr_type": "Water Main Break",
+    "status": "Open",
+    "created_date": "2023-09-08T07:08:00",
+    "location": {
+      "type": "Point",
+      "coordinates": [
+        -87.649338,
+        41.966453
+      ],
+      "human_address": {
+        "address": "1524 N Western Ave",
+        "city": "Chicago",
+        "zip": "60640"
+      }
+    }
+  },
+  {
+    "sr_number": "SR2024-10000001",
+    "sr_type": "Water Main Break",
+    "status": "Completed",
+    "created_date": "2024-06-01T19:01:00",
+    "location": {
+      "type": "Point",
+      "coordinates": [
+        -87.675254,
+        41.979192
+      ],
+      "human_address": {
+        "address": "6973 N Clark St",
+        "city": "Chicago",
+        "zip": "60644"
+      }
+    }
+  },
+  {
+    "sr_number": "SR2023-10000002",
+    "sr_type": "Tree Debris",
+    "status": "In Progress",
+    "created_date": "2023-06-13T22:27:00",
+    "location": {
+      "type": "Point",
+      "coordinates": [
+        -87.634228,
+        41.736128
+      ],
+      "human_address": {
+        "address": "3627 S Halsted St",
+        "city": "Chicago",
+        "zip": "60607"
+      }
+    }
+  },
+  {
+    "sr_number": "SR2023-10000003",
+    "sr_type": "Graffiti Removal",
+    "status": "Closed - Incomplete",
+    "created_date": "2023-12-19T19:16:00",
+    "location": {
+      "type": "Point",
+      "coordinates": [
+        -87.700641,
+        41.991197
+      ],
+      "human_address": {
+        "address": "6301 W Madison St",
+        "city": "Chicago",
+        "zip": "60651"
+      }
+    }
+  },
+  {
+    "sr_number": "SR2024-10000004",
+    "sr_type": "Pothole in Street",
+    "status": "Open",
+    "created_date": "2024-01-06T18:12:00",
+    "location": {
+      "type": "Point",
+      "coordinates": [
+        -87.629259,
+        41.915176
+      ],
+      "human_address": {
+        "address": "3833 W Chicago Ave",
+        "city": "Chicago",
+        "zip": "60607"
+      }
+    }
+  },
+  {
+    "sr_number": "SR2024-10000005",
+    "sr_type": "Street Light Out",
+    "status": "Completed",
+    "created_date": "2024-04-09T20:53:00",
+    "location": {
+      "type": "Point",
+      "coordinates": [
+        -87.653795,
+        41.958659
+      ],
+      "human_address": {
+        "address": "3532 W Chicago Ave",
+        "city": "Chicago",
+        "zip": "60607"
+      }
+    }
+  },
+  {
+    "sr_number": "SR2023-10000006",
+    "sr_type": "Water Main Break",
+    "status": "In Progress",
+    "created_date": "2023-09-08T05:29:00",
+    "location": {
+      "type": "Point",
+      "coordinates": [
+        -87.647634,
+        41.750399
+      ],
+      "human_address": {
+        "address": "3698 S Halsted St",
+        "city": "Chicago",
+        "zip": "60601"
+      }
+    }
+  },
+  {
+    "sr_number": "SR2024-10000007",
+    "sr_type": "Rodent Baiting - Alley",
+    "status": "In Progress",
+    "created_date": "2024-02-15T08:04:00",
+    "location": {
+      "type": "Point",
+      "coordinates": [
+        -87.636798,
+        41.956872
+      ],
+      "human_address": {
+        "address": "8279 N Milwaukee Ave",
+        "city": "Chicago",
+        "zip": "60644"
+      }
+    }
+  },
+  {
+    "sr_number": "SR2024-10000008",
+    "sr_type": "Noise Complaint",
+    "status": "Closed - Incomplete",
+    "created_date": "2024-07-28T17:16:00",
+    "location": {
+      "type": "Point",
+      "coordinates": [
+        -87.680135,
+        41.941595
+      ],
+      "human_address": {
+        "address": "6643 S Halsted St",
+        "city": "Chicago",
+        "zip": "60618"
+      }
+    }
+  },
+  {
+    "sr_number": "SR2023-10000009",
+    "sr_type": "Abandoned Vehicle",
+    "status": "Completed",
+    "created_date": "2023-02-18T03:09:00",
+    "location": {
+      "type": "Point",
+      "coordinates": [
+        -87.686364,
+        41.951381
+      ],
+      "human_address": {
+        "address": "9871 W Madison St",
+        "city": "Chicago",
+        "zip": "60640"
+      }
+    }
+  },
+  {
+    "sr_number": "SR2023-10000010",
+    "sr_type": "Water Main Break",
+    "status": "Open",
+    "created_date": "2023-09-15T17:55:00",
+    "location": {
+      "type": "Point",
+      "coordinates": [
+        -87.708278,
+        41.924836
+      ],
+      "human_address": {
+        "address": "4471 S Halsted St",
+        "city": "Chicago",
+        "zip": "60607"
+      }
+    }
+  },
+  {
+    "sr_number": "SR2023-10000011",
+    "sr_type": "Sanitation Code Violation",
+    "status": "Open",
+    "created_date": "2023-09-27T16:48:00",
+    "location": {
+      "type": "Point",
+      "coordinates": [
+        -87.635851,
+        41.899391
+      ],
+      "human_address": {
+        "address": "8417 N Western Ave",
+        "city": "Chicago",
+        "zip": "60618"
+      }
+    }
+  },
+  {
+    "sr_number": "SR2024-10000012",
+    "sr_type": "Graffiti Removal",
+    "status": "Closed - Incomplete",
+    "created_date": "2024-06-27T00:38:00",
+    "location": {
+      "type": "Point",
+      "coordinates": [
+        -87.683538,
+        41.945957
+      ],
+      "human_address": {
+        "address": "6047 W Chicago Ave",
+        "city": "Chicago",
+        "zip": "60618"
+      }
+    }
+  },
+  {
+    "sr_number": "SR2023-10000013",
+    "sr_type": "Water Main Break",
+    "status": "Open",
+    "created_date": "2023-03-22T02:46:00",
+    "location": {
+      "type": "Point",
+      "coordinates": [
+        -87.661306,
+        41.987635
+      ],
+      "human_address": {
+        "address": "2160 S Michigan Ave",
+        "city": "Chicago",
+        "zip": "60644"
+      }
+    }
+  },
+  {
+    "sr_number": "SR2024-10000014",
+    "sr_type": "Sanitation Code Violation",
+    "status": "Completed",
+    "created_date": "2024-09-13T13:13:00",
+    "location": {
+      "type": "Point",
+      "coordinates": [
+        -87.627893,
+        41.868605
+      ],
+      "human_address": {
+        "address": "6637 S Halsted St",
+        "city": "Chicago",
+        "zip": "60644"
+      }
+    }
+  }
+]

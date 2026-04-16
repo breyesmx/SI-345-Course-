@@ -1,0 +1,376 @@
+{
+  "type": "FeatureCollection",
+  "name": "Chicago Community Areas (subset)",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "community_area_number": 1,
+        "community_area_name": "Rogers Park",
+        "population_2020": 54991,
+        "area_sq_miles": 3.14,
+        "median_household_income": 100586
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -87.68900000000001,
+              41.973
+            ],
+            [
+              -87.639,
+              41.973
+            ],
+            [
+              -87.639,
+              42.022999999999996
+            ],
+            [
+              -87.68900000000001,
+              42.022999999999996
+            ],
+            [
+              -87.68900000000001,
+              41.973
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "community_area_number": 6,
+        "community_area_name": "Lake View",
+        "population_2020": 94368,
+        "area_sq_miles": 6.16,
+        "median_household_income": 96582
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -87.674,
+              41.919000000000004
+            ],
+            [
+              -87.624,
+              41.919000000000004
+            ],
+            [
+              -87.624,
+              41.969
+            ],
+            [
+              -87.674,
+              41.969
+            ],
+            [
+              -87.674,
+              41.919000000000004
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "community_area_number": 8,
+        "community_area_name": "Near North Side",
+        "population_2020": 105613,
+        "area_sq_miles": 8.29,
+        "median_household_income": 66747
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -87.659,
+              41.877
+            ],
+            [
+              -87.609,
+              41.877
+            ],
+            [
+              -87.609,
+              41.927
+            ],
+            [
+              -87.659,
+              41.927
+            ],
+            [
+              -87.659,
+              41.877
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "community_area_number": 17,
+        "community_area_name": "West Town",
+        "population_2020": 87435,
+        "area_sq_miles": 5.89,
+        "median_household_income": 56442
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -87.69600000000001,
+              41.870000000000005
+            ],
+            [
+              -87.646,
+              41.870000000000005
+            ],
+            [
+              -87.646,
+              41.92
+            ],
+            [
+              -87.69600000000001,
+              41.92
+            ],
+            [
+              -87.69600000000001,
+              41.870000000000005
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "community_area_number": 22,
+        "community_area_name": "Logan Square",
+        "population_2020": 73595,
+        "area_sq_miles": 1.82,
+        "median_household_income": 94509
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -87.732,
+              41.896
+            ],
+            [
+              -87.68199999999999,
+              41.896
+            ],
+            [
+              -87.68199999999999,
+              41.946
+            ],
+            [
+              -87.732,
+              41.946
+            ],
+            [
+              -87.732,
+              41.896
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "community_area_number": 25,
+        "community_area_name": "Austin",
+        "population_2020": 98514,
+        "area_sq_miles": 1.31,
+        "median_household_income": 62127
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -87.789,
+              41.868
+            ],
+            [
+              -87.73899999999999,
+              41.868
+            ],
+            [
+              -87.73899999999999,
+              41.918
+            ],
+            [
+              -87.789,
+              41.918
+            ],
+            [
+              -87.789,
+              41.868
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "community_area_number": 32,
+        "community_area_name": "Loop",
+        "population_2020": 42298,
+        "area_sq_miles": 7.8,
+        "median_household_income": 54578
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -87.65400000000001,
+              41.857
+            ],
+            [
+              -87.604,
+              41.857
+            ],
+            [
+              -87.604,
+              41.907
+            ],
+            [
+              -87.65400000000001,
+              41.907
+            ],
+            [
+              -87.65400000000001,
+              41.857
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "community_area_number": 56,
+        "community_area_name": "Garfield Ridge",
+        "population_2020": 35063,
+        "area_sq_miles": 8.1,
+        "median_household_income": 70843
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -87.78800000000001,
+              41.768
+            ],
+            [
+              -87.738,
+              41.768
+            ],
+            [
+              -87.738,
+              41.818
+            ],
+            [
+              -87.78800000000001,
+              41.818
+            ],
+            [
+              -87.78800000000001,
+              41.768
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "community_area_number": 71,
+        "community_area_name": "Auburn Gresham",
+        "population_2020": 56797,
+        "area_sq_miles": 2.6,
+        "median_household_income": 78948
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -87.674,
+              41.72
+            ],
+            [
+              -87.624,
+              41.72
+            ],
+            [
+              -87.624,
+              41.769999999999996
+            ],
+            [
+              -87.674,
+              41.769999999999996
+            ],
+            [
+              -87.674,
+              41.72
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "community_area_number": 77,
+        "community_area_name": "Edgewater",
+        "population_2020": 56521,
+        "area_sq_miles": 3.6,
+        "median_household_income": 59348
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -87.68400000000001,
+              41.957
+            ],
+            [
+              -87.634,
+              41.957
+            ],
+            [
+              -87.634,
+              42.007
+            ],
+            [
+              -87.68400000000001,
+              42.007
+            ],
+            [
+              -87.68400000000001,
+              41.957
+            ]
+          ]
+        ]
+      }
+    }
+  ]
+}
